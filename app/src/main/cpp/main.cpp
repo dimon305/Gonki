@@ -4,6 +4,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <cstdlib>
 #include <string>
 #include <unordered_map>
 #include <vector>
@@ -188,6 +189,7 @@ int main(int argc, char* argv[]) {
     if (SDL_Init(SDL_INIT_VIDEO) != 0) {
         return 1;
     }
+    srand(static_cast<unsigned>(SDL_GetTicks()));
 
     SDL_Window* window = SDL_CreateWindow(
         "CarGame", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, kLogicalW, kLogicalH,
@@ -296,7 +298,7 @@ int main(int argc, char* argv[]) {
             const float interval = 340.0f / roadSpeed + 0.35f;
             if (spawnTimer <= 0.0f) {
                 spawnTimer = interval;
-                const int lane = SDL_rand(kLaneCount);
+                const int lane = rand() % kLaneCount;
                 bool blocked = false;
                 for (const EnemyCar& e : enemies) {
                     if (e.lane == lane && e.y < 180.0f) blocked = true;
